@@ -8,7 +8,6 @@ import {
   Instagram,
   Linkedin,
   Facebook,
-  MessageCircle,
   ArrowRight,
   MapPin,
   Mail,
@@ -51,13 +50,11 @@ function SocialIcon({
   href,
   label,
   children,
-  isWhatsApp = false,
   className = "",
 }: {
   href: string;
   label: string;
   children: React.ReactNode;
-  isWhatsApp?: boolean;
   className?: string;
 }) {
   return (
@@ -67,13 +64,7 @@ function SocialIcon({
       aria-label={label}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => {
-        if (isWhatsApp) {
-          trackEvent('whatsapp_click', { location: 'footer' });
-        } else {
-          trackEvent('outbound_link_click', { href });
-        }
-      }}
+      onClick={() => trackEvent('outbound_link_click', { href })}
     >
       {children}
     </a>
@@ -83,8 +74,6 @@ function SocialIcon({
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function Footer() {
   const prefersReducedMotion = useReducedMotion();
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
-  const whatsappHref = `https://wa.me/${whatsappNumber}`;
 
   const gridRef = useRef<HTMLDivElement>(null);
   const gridInView = useInView(gridRef, { once: true, margin: "-80px" });
@@ -163,9 +152,6 @@ export default function Footer() {
               </SocialIcon>
               <SocialIcon href="https://www.facebook.com/people/Vextiv/61589618447564/" label="Vextiv on Facebook" className="footer__social-btn--facebook">
                 <Facebook size={18} strokeWidth={1.75} aria-hidden="true" />
-              </SocialIcon>
-              <SocialIcon href={whatsappHref} label="Vextiv on WhatsApp" isWhatsApp className="footer__social-btn--whatsapp">
-                <MessageCircle size={18} strokeWidth={1.75} aria-hidden="true" />
               </SocialIcon>
             </div>
           </motion.div>
@@ -438,12 +424,6 @@ export default function Footer() {
         .footer__social-btn--facebook:hover {
           background: #1877F2;
           border-color: #1877F2;
-          color: #ffffff;
-        }
-
-        .footer__social-btn--whatsapp:hover {
-          background: #25D366;
-          border-color: #25D366;
           color: #ffffff;
         }
 

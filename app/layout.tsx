@@ -4,7 +4,6 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/seo/JsonLd";
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import GtagLoader from "@/components/layout/GtagLoader";
 import MetaPixel from "@/components/layout/MetaPixel";
 import CookieConsent from "@/components/ui/CookieConsent";
@@ -140,7 +139,6 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <WhatsAppButton />
           <CookieConsent />
         </ClientProviders>
       </body>
